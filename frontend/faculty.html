@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25287a">
+  <title>Campus Connect - Faculty</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="scrim" id="scrim"></div>
+  <nav class="sidebar" aria-label="Main menu">
+    <div class="side-brand"><span class="logo">GAT<img src="assets/logo.png" alt="" onerror="this.remove()"></span><div><b>Campus Connect</b><small>Global Academy of Technology</small></div></div>
+    <div class="side-label">Faculty</div>
+    <button data-view="home" class="active">Dashboard</button>
+    <button data-view="profile">Profile</button>
+    <button data-view="attendance">Attendance</button>
+    <button data-view="marks">Marks</button>
+    <button data-view="leaves">Leave Requests</button>
+    <button data-view="timetable">Timetable</button>
+    <button data-view="password">Password</button>
+  </nav>
+
+  <main class="content">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu"></button>
+      <div class="crumbs"><small>Faculty portal</small><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="user-chip"><span class="avatar" id="avatar">&middot;</span><span id="who">Loading...</span></div>
+      <button class="btn btn-ghost" id="logoutBtn">Logout</button>
+    </header>
+
+    <section id="v-home" class="view show"><div id="homeBox"></div></section>
+
+    <section id="v-profile" class="view"><div class="card" id="profileBox"></div></section>
+
+    <section id="v-attendance" class="view">
+      <div class="card">
+        <h3>Mark Attendance</h3>
+        <div class="form-grid"><div class="field"><label>Class</label><select id="attClass"></select></div>
+        <div class="field"><label>Date</label><input type="date" id="attDate"></div>
+        <div class="field"><button class="btn" id="attLoad">Load students</button></div></div>
+        <div id="attList" class="mt"></div>
+        <p id="attMsg" class="message"></p>
+      </div>
+    </section>
+
+    <section id="v-marks" class="view">
+      <div class="card">
+        <h3>Enter Internal Marks (out of 50)</h3>
+        <div class="form-grid"><div class="field"><label>Class</label><select id="markClass"></select></div>
+        <div class="field"><label>Exam</label><select id="markExam"><option>IA1</option><option>IA2</option><option>IA3</option></select></div>
+        <div class="field"><button class="btn" id="markLoad">Load students</button></div></div>
+        <div id="markList" class="mt"></div>
+        <p id="markMsg" class="message"></p>
+      </div>
+    </section>
+
+    <section id="v-leaves" class="view">
+      <div class="card">
+        <h3>Leave Requests (my mentees)</h3>
+        <p id="leaveMsg" class="message"></p>
+        <div id="leaveList"></div>
+      </div>
+    </section>
+
+    <section id="v-timetable" class="view"><div class="card" id="ttBox"></div></section>
+
+    <section id="v-password" class="view">
+      <div class="card">
+        <h3>Change Password</h3>
+        <form id="pwForm" class="form-grid">
+          <div class="field"><label>Current password</label><input type="password" name="currentPassword" required></div>
+          <div class="field"><label>New password (8+ characters)</label><input type="password" name="newPassword" required></div>
+          <div class="form-actions"><button class="btn">Change</button></div>
+        </form>
+        <p id="pwMsg" class="message"></p>
+      </div>
+    </section>
+    <footer class="site-footer">Global Academy of Technology, Ideal Homes Township, Rajarajeshwari Nagar, Bengaluru - 560098 &middot; <a href="https://gat.ac.in" target="_blank" rel="noopener">gat.ac.in</a></footer>
+  </main>
+  <script src="js/ui.js"></script>
+  <script src="js/faculty.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25287a">
+  <title>Campus Connect - Global Academy of Technology, Bengaluru</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo">GAT<img src="assets/logo.png" alt="" onerror="this.remove()"></span>
+      <div><b>Global Academy of Technology</b><small>Campus Connect &middot; Bengaluru</small></div>
+    </div>
+    <nav><a href="#home">Home</a><a href="#about">About</a><a href="#login">Login</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <span class="eyebrow">Student &middot; Faculty &middot; Admin portal</span>
+      <h1>Your campus, <span>connected.</span></h1>
+      <p>The smart college portal for students, faculty and administrators of Global Academy of Technology: attendance, marks, timetable, fees, leave and more in one place.</p>
+      <div class="chips"><span>Autonomous Institute</span><span>VTU Affiliated</span><span>AICTE Approved</span></div>
+      <div class="feature-row" id="featureRow"></div>
+    </div>
+
+    <main class="login-card" id="login">
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to continue to your dashboard.</p>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-role="student" role="tab">Student</button>
+        <button type="button" class="tab" data-role="faculty" role="tab">Faculty</button>
+        <button type="button" class="tab" data-role="admin" role="tab">Admin</button>
+      </div>
+      <form id="loginForm">
+        <div class="field"><label id="idLabel" for="loginId">USN</label>
+        <input id="loginId" type="text" required autocomplete="username"></div>
+        <div class="field"><label for="password">Password</label>
+        <div class="pw-wrap"><input id="password" type="password" required autocomplete="current-password">
+        <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password"></button></div></div>
+        <button type="submit" class="btn" id="loginBtn">Login</button>
+        <p id="message" class="message" role="alert"></p>
+      </form>
+      <div class="demo"><b>Demo logins</b> &middot; tap to fill
+        <div class="demo-row">
+          <button type="button" class="demo-chip" data-role="student" data-id="1DEMO23IS001" data-pw="Student@123">Student</button>
+          <button type="button" class="demo-chip" data-role="faculty" data-id="FAC001" data-pw="Faculty@123">Faculty</button>
+          <button type="button" class="demo-chip" data-role="admin" data-id="ADMIN001" data-pw="Admin@123">Admin</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div>
+        <img class="logo-full" src="assets/logo-full.jpg" alt="Global Academy of Technology - growing ahead of time" onerror="this.remove()">
+        <h2>About the Institute</h2>
+        <p class="lead">Global Academy of Technology, Bengaluru: an autonomous institute affiliated to VTU, set on a 10-acre campus at Rajarajeshwari Nagar.</p>
+      </div>
+      <figure class="about-photo"><img src="assets/campus-front.jpg" alt="Main building of Global Academy of Technology" loading="lazy" onerror="this.parentNode.remove()"></figure>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>2001</b>Year established</div>
+      <div class="fact"><b>10 acres</b>Campus at Rajarajeshwari Nagar</div>
+      <div class="fact"><b>VTU</b>Affiliated to VTU, Belagavi</div>
+      <div class="fact"><b>AICTE</b>Approved, New Delhi</div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="contact">
+    <b>Global Academy of Technology</b><br>
+    Ideal Homes Township, Rajarajeshwari Nagar, Bengaluru - 560098<br>
+    Phone: 080-28603158 &middot; Email: <a href="mailto:info@gat.ac.in">info@gat.ac.in</a> &middot;
+    <a href="https://gat.ac.in" target="_blank" rel="noopener">gat.ac.in</a><br>
+    <small>Campus Connect is a student mini-project and not the official college portal.</small>
+  </footer>
+  <script src="js/ui.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

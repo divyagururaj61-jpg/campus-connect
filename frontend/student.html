@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25287a">
+  <title>Campus Connect - Student</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Left menu: each button shows one section -->
+  <div class="scrim" id="scrim"></div>
+  <nav class="sidebar" aria-label="Main menu">
+    <div class="side-brand"><span class="logo">GAT<img src="assets/logo.png" alt="" onerror="this.remove()"></span><div><b>Campus Connect</b><small>Global Academy of Technology</small></div></div>
+    <div class="side-label">Student</div>
+    <button data-view="home" class="active">Dashboard</button>
+    <button data-view="profile">Profile</button>
+    <button data-view="notices">Notices</button>
+    <button data-view="attendance">Attendance</button>
+    <button data-view="marks">Marks</button>
+    <button data-view="leave">Leave</button>
+    <button data-view="complaints">Complaints</button>
+    <button data-view="events">Events</button>
+    <button data-view="timetable">Timetable</button>
+    <button data-view="exams">Exams</button>
+    <button data-view="fees">Fees</button>
+    <button data-view="assistant">Assistant</button>
+    <button data-view="password">Password</button>
+  </nav>
+
+  <main class="content">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu"></button>
+      <div class="crumbs"><small>Student portal</small><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="user-chip"><span class="avatar" id="avatar">&middot;</span><span id="who">Loading...</span></div>
+      <button class="btn btn-ghost" id="logoutBtn">Logout</button>
+    </header>
+
+    <section id="v-home" class="view show"><div id="homeBox"></div></section>
+
+    <section id="v-profile" class="view"><div class="card" id="profileBox"></div></section>
+
+    <section id="v-notices" class="view"><div class="card" id="noticeBox"></div></section>
+
+    <section id="v-attendance" class="view"><div class="card" id="attBox"></div></section>
+
+    <section id="v-marks" class="view"><div class="card" id="marksBox"></div></section>
+
+    <section id="v-leave" class="view">
+      <div class="card">
+        <h3>Apply for Leave</h3>
+        <form id="leaveForm" class="form-grid">
+          <div class="field"><label>From</label><input type="date" name="from_date" required></div>
+          <div class="field"><label>To</label><input type="date" name="to_date" required></div>
+          <div class="field full"><label>Reason</label><textarea name="reason" rows="3" required></textarea></div>
+          <div class="form-actions"><button class="btn">Submit</button></div>
+        </form>
+        <p id="leaveMsg" class="message"></p>
+      </div>
+      <div class="card"><h3>My Leave Requests</h3><div id="leaveList"></div></div>
+    </section>
+
+    <section id="v-complaints" class="view">
+      <div class="card">
+        <h3>Submit a Complaint</h3>
+        <form id="compForm" class="form-grid">
+          <div class="field"><label>Category</label><select name="category">
+            <option value="classroom">Classroom</option>
+            <option value="laboratory">Laboratory</option>
+            <option value="wifi">Wi-Fi</option>
+            <option value="electrical">Electrical</option>
+            <option value="cleanliness">Cleanliness</option>
+            <option value="other">Other</option>
+          </select></div>
+          <div class="field full"><label>Description</label><textarea name="description" rows="3" required></textarea></div>
+          <div class="form-actions"><button class="btn">Submit</button></div>
+        </form>
+        <p id="compMsg" class="message"></p>
+      </div>
+      <div class="card"><h3>My Complaints</h3><div id="compList"></div></div>
+    </section>
+
+    <section id="v-events" class="view">
+      <div class="card"><h3>Events and Clubs</h3><p id="eventMsg" class="message"></p><div id="eventList" class="events"></div></div>
+    </section>
+
+    <section id="v-timetable" class="view"><div class="card" id="ttBox"></div></section>
+
+    <section id="v-exams" class="view"><div class="card" id="examBox"></div></section>
+
+    <section id="v-fees" class="view">
+      <div class="card" id="feeBox"></div>
+      <div class="card" id="payBox"></div>
+    </section>
+
+    <section id="v-assistant" class="view">
+      <div class="card">
+        <h3>College Assistant</h3>
+        <div class="chat" id="chatBox"><p class="bot">Hi! Ask me how to use the portal, for example: "How do I apply for leave?" or "How do I download a fee receipt?"</p></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" placeholder="Type your question" required autocomplete="off"><button class="btn">Ask</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="v-password" class="view">
+      <div class="card">
+        <h3>Change Password</h3>
+        <form id="pwForm" class="form-grid">
+          <div class="field"><label>Current password</label><input type="password" name="currentPassword" required></div>
+          <div class="field"><label>New password (8+ characters)</label><input type="password" name="newPassword" required></div>
+          <div class="form-actions"><button class="btn">Change</button></div>
+        </form>
+        <p id="pwMsg" class="message"></p>
+      </div>
+    </section>
+    <footer class="site-footer">Global Academy of Technology, Ideal Homes Township, Rajarajeshwari Nagar, Bengaluru - 560098 &middot; <a href="https://gat.ac.in" target="_blank" rel="noopener">gat.ac.in</a></footer>
+  </main>
+  <script src="js/ui.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>

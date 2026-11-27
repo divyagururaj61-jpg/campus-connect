@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25287a">
+  <title>Campus Connect - Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="scrim" id="scrim"></div>
+  <nav class="sidebar" aria-label="Main menu">
+    <div class="side-brand"><span class="logo">GAT<img src="assets/logo.png" alt="" onerror="this.remove()"></span><div><b>Campus Connect</b><small>Global Academy of Technology</small></div></div>
+    <div class="side-label">Admin</div>
+    <button data-view="overview" class="active">Overview</button>
+    <button data-view="students">Students</button>
+    <button data-view="faculty">Faculty</button>
+    <button data-view="academics">Timetable &amp; Exams</button>
+    <button data-view="fees">Fees</button>
+    <button data-view="complaints">Complaints</button>
+    <button data-view="events">Events</button>
+    <button data-view="announce">Announcements</button>
+    <button data-view="password">Password</button>
+  </nav>
+
+  <main class="content">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu"></button>
+      <div class="crumbs"><small>Admin portal</small><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="user-chip"><span class="avatar" id="avatar">&middot;</span><span id="who">Loading...</span></div>
+      <button class="btn btn-ghost" id="logoutBtn">Logout</button>
+    </header>
+
+    <section id="v-overview" class="view show"><div id="overviewBox"></div></section>
+
+    <section id="v-students" class="view">
+      <div class="card">
+        <h3>Add Student</h3>
+        <form id="stForm" class="form-grid">
+          <div class="field"><label>USN</label><input name="usn" required></div>
+          <div class="field"><label>Name</label><input name="name" required></div>
+          <div class="field"><label>Department</label><select name="department_id" id="stDept"></select></div>
+          <div class="field"><label>Semester</label><select name="semester_id" id="stSem"></select></div>
+          <div class="field"><label>Section</label><input name="section" maxlength="1" required></div>
+          <div class="field"><label>Email (optional)</label><input name="email" type="email"></div>
+          <div class="field"><label>Phone (optional, 10 digits)</label><input name="phone"></div>
+          <div class="form-actions"><button class="btn">Add Student</button></div>
+        </form>
+        <p id="stMsg" class="message"></p>
+      </div>
+      <div class="card">
+        <h3>Students</h3>
+        <div class="field mb"><input id="stSearch" type="search" placeholder="Search by name or USN" aria-label="Search students"></div>
+        <div id="stList"></div>
+      </div>
+    </section>
+
+    <section id="v-faculty" class="view">
+      <div class="card">
+        <h3>Add Faculty</h3>
+        <form id="facForm" class="form-grid">
+          <div class="field"><label>Faculty ID</label><input name="faculty_code" required></div>
+          <div class="field"><label>Name</label><input name="name" required></div>
+          <div class="field"><label>Department</label><select name="department_id" id="facDept"></select></div>
+          <div class="field"><label>Designation (optional)</label><input name="designation"></div>
+          <div class="field"><label>Email (optional)</label><input name="email" type="email"></div>
+          <div class="field"><label>Phone (optional, 10 digits)</label><input name="phone"></div>
+          <div class="form-actions"><button class="btn">Add Faculty</button></div>
+        </form>
+        <p id="facMsg" class="message"></p>
+      </div>
+      <div class="card"><h3>Faculty</h3><div id="facList"></div></div>
+      <div class="card">
+        <h3>Assign Subject to Faculty</h3>
+        <form id="asForm" class="form-grid">
+          <div class="field"><label>Faculty</label><select name="faculty_id" id="asFaculty"></select></div>
+          <div class="field"><label>Subject</label><select name="subject_id" id="asSubject"></select></div>
+          <div class="field"><label>Section</label><input name="section" maxlength="1" required></div>
+          <div class="form-actions"><button class="btn">Assign</button></div>
+        </form>
+        <p id="asMsg" class="message"></p>
+        <div id="asList"></div>
+      </div>
+    </section>
+
+    <section id="v-academics" class="view">
+      <div class="card">
+        <h3>Add Timetable Slot</h3>
+        <form id="ttForm" class="form-grid">
+          <div class="field"><label>Subject</label><select name="subject_id" id="ttSubject"></select></div>
+          <div class="field"><label>Faculty</label><select name="faculty_id" id="ttFaculty"></select></div>
+          <div class="field"><label>Section</label><input name="section" maxlength="1" required></div>
+          <div class="field"><label>Day</label><select name="day_of_week"><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option></select></div>
+          <div class="field"><label>Start time</label><input type="time" name="start_time" required></div>
+          <div class="field"><label>End time</label><input type="time" name="end_time" required></div>
+          <div class="field"><label>Room</label><select name="classroom_id" id="ttRoom"></select></div>
+          <div class="form-actions"><button class="btn">Add Slot</button></div>
+        </form>
+        <p id="ttMsg" class="message"></p>
+        <div id="ttList"></div>
+      </div>
+      <div class="card">
+        <h3>Schedule Exam</h3>
+        <form id="exForm" class="form-grid">
+          <div class="field"><label>Subject</label><select name="subject_id" id="exSubject"></select></div>
+          <div class="field"><label>Exam name (e.g. IA3, SEE)</label><input name="exam_type" required></div>
+          <div class="field"><label>Date</label><input type="date" name="exam_date" required></div>
+          <div class="field"><label>Start time</label><input type="time" name="start_time" required></div>
+          <div class="field"><label>Room</label><select name="classroom_id" id="exRoom"></select></div>
+          <div class="form-actions"><button class="btn">Schedule</button></div>
+        </form>
+        <p id="exMsg" class="message"></p>
+        <div id="exList"></div>
+      </div>
+    </section>
+
+    <section id="v-fees" class="view">
+      <div class="card">
+        <h3>Add Fee Item</h3>
+        <form id="feeForm" class="form-grid">
+          <div class="field"><label>Department</label><select name="department_id" id="feeDept"></select></div>
+          <div class="field"><label>Semester</label><select name="semester_id" id="feeSem"></select></div>
+          <div class="field"><label>Description</label><input name="description" required></div>
+          <div class="field"><label>Amount (Rs)</label><input type="number" min="1" name="amount" required></div>
+          <div class="field"><label>Due date</label><input type="date" name="due_date" required></div>
+          <div class="form-actions"><button class="btn">Add Fee</button></div>
+        </form>
+        <p id="feeMsg" class="message"></p>
+        <div id="feeList"></div>
+      </div>
+      <div class="card">
+        <h3>Record Office Payment</h3>
+        <form id="payForm" class="form-grid">
+          <div class="field"><label>Student USN</label><input name="usn" required></div>
+          <div class="field"><label>Fee item</label><select name="fee_id" id="payFee"></select></div>
+          <div class="field"><label>Amount (Rs)</label><input type="number" min="1" name="amount_paid" required></div>
+          <div class="field"><label>Method</label><select name="method"><option value="cash">Cash</option><option value="dd">Demand Draft</option></select></div>
+          <div class="form-actions"><button class="btn">Record Payment</button></div>
+        </form>
+        <p id="payMsg" class="message"></p>
+        <h3>Recent Payments</h3><div id="payList"></div>
+      </div>
+    </section>
+
+    <section id="v-complaints" class="view">
+      <div class="card"><h3>Complaints</h3><p id="compMsg" class="message"></p><div id="compList"></div></div>
+    </section>
+
+    <section id="v-events" class="view">
+      <div class="card">
+        <h3>Add Event</h3>
+        <form id="evForm" class="form-grid">
+          <div class="field"><label>Title</label><input name="title" required></div>
+          <div class="field"><label>Type</label><select name="category">
+            <option value="event">Event</option><option value="workshop">Workshop</option>
+            <option value="seminar">Seminar</option><option value="hackathon">Hackathon</option>
+            <option value="competition">Competition</option><option value="club_activity">Club Activity</option>
+          </select></div>
+          <div class="field"><label>Date</label><input type="date" name="event_date" required></div>
+          <div class="field"><label>Venue (optional)</label><input name="venue"></div>
+          <div class="form-actions"><button class="btn">Add Event</button></div>
+        </form>
+        <p id="evMsg" class="message"></p>
+      </div>
+      <div class="card"><h3>Events</h3><div id="evList"></div></div>
+    </section>
+
+    <section id="v-announce" class="view">
+      <div class="card">
+        <h3>Publish Announcement</h3>
+        <form id="annForm" class="form-grid">
+          <div class="field"><label>Title</label><input name="title" required></div>
+          <div class="field full"><label>Message</label><textarea name="message" rows="3" required></textarea></div>
+          <div class="form-actions"><button class="btn">Publish</button></div>
+        </form>
+        <p id="annMsg" class="message"></p>
+      </div>
+      <div class="card"><h3>Published</h3><div id="annList"></div></div>
+    </section>
+
+    <section id="v-password" class="view">
+      <div class="card">
+        <h3>Change Password</h3>
+        <form id="pwForm" class="form-grid">
+          <div class="field"><label>Current password</label><input type="password" name="currentPassword" required></div>
+          <div class="field"><label>New password (8+ characters)</label><input type="password" name="newPassword" required></div>
+          <div class="form-actions"><button class="btn">Change</button></div>
+        </form>
+        <p id="pwMsg" class="message"></p>
+      </div>
+    </section>
+    <footer class="site-footer">Global Academy of Technology, Ideal Homes Township, Rajarajeshwari Nagar, Bengaluru - 560098 &middot; <a href="https://gat.ac.in" target="_blank" rel="noopener">gat.ac.in</a></footer>
+  </main>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
