@@ -1,5 +1,5 @@
 // authController.js - login, logout, current user, change password.
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 const db = require('../config/db');
 
 // Which table holds the profile (name etc.) for each role
